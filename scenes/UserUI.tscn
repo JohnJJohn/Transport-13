@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cbvmh3h48aige"]
+
+[ext_resource type="Script" uid="uid://g1sn00gsh88t" path="res://scripts/user_ui.gd" id="1_8g4r2"]
+
+[node name="UserUi" type="Control" unique_id=885688564]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8g4r2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1804315926]
+layout_mode = 0
+offset_right = 199.0
+offset_bottom = 66.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1238984489]
+layout_mode = 2
+
+[node name="Host" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=469750199]
+layout_mode = 2
+text = "Host"
+
+[node name="Join" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1542680791]
+layout_mode = 2
+disabled = true
+text = "Join"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=2126901217]
+layout_mode = 2
+
+[node name="LobbyIdEdit" type="LineEdit" parent="." unique_id=1894183192]
+layout_mode = 0
+offset_top = 35.0
+offset_right = 187.0
+offset_bottom = 66.0
+placeholder_text = "Lobby ID:"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Join" to="." method="_on_join_pressed"]
+[connection signal="text_changed" from="LobbyIdEdit" to="." method="_on_lobby_id_edit_text_changed"]

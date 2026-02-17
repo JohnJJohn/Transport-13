@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b1mdf0jrvosg7"]
+
+[ext_resource type="Script" uid="uid://bgj6b8vsqkn4q" path="res://scripts/Steamworks.gd" id="1_pw63i"]
+[ext_resource type="PackedScene" uid="uid://cbvmh3h48aige" path="res://scenes/UserUI.tscn" id="2_7ykc4"]
+[ext_resource type="PackedScene" uid="uid://dlvj644cfq30v" path="res://scenes/Player.tscn" id="2_pu3yx"]
+
+[node name="MainScene" type="Node2D" unique_id=1644597597]
+script = ExtResource("1_pw63i")
+player_scene = ExtResource("2_pu3yx")
+
+[node name="UserUi" parent="." unique_id=885688564 instance=ExtResource("2_7ykc4")]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1803048190]
+_spawnable_scenes = PackedStringArray("uid://dlvj644cfq30v")
+spawn_path = NodePath("..")

@@ -1,17 +1,24 @@
 extends CharacterBody2D
 
+@onready var camera: Camera2D = $Camera2D
+@onready var playerAudioListener: AudioListener2D = $PlayerListener
 
 const SPEED = 10000
 
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 
+func _ready() -> void:
+	if multiplayer.multiplayer_peer == null or str(multiplayer.get_unique_id()) == str(name): 
+		camera.make_current()
+		playerAudioListener.make_current()
+
 func _physics_process(delta: float):
 	
 	if !is_multiplayer_authority():
 		return
 	
-	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var direction := Input.get_vector("KEY_A", "KEY_D", "KEY_W", "KEY_S")
 	if direction:
 		velocity = direction * SPEED * delta
 	else:

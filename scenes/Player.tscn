@@ -11,15 +11,21 @@ properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="Player" type="CharacterBody2D" unique_id=1667493738]
+[node name="Player" type="CharacterBody2D" unique_id=1667493738 groups=["Players"]]
 script = ExtResource("1_v6fml")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=386801908]
 position = Vector2(0.5, -0.5)
 shape = SubResource("RectangleShape2D_mdl7e")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=48997809]
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=48997809]
 texture = ExtResource("2_3li8b")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=761690640]
 replication_config = SubResource("SceneReplicationConfig_v6fml")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1024774084]
+process_callback = 0
+position_smoothing_enabled = true
+
+[node name="PlayerListener" type="AudioListener2D" parent="." unique_id=382383792]

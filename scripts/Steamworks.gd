@@ -8,9 +8,11 @@ var is_joining : bool = false
 
 func _ready() -> void:
 	print("Steam Initalized!: ", Steam.steamInitEx(480, true))
+	Steam.steamInit(true)
 	Steam.initRelayNetworkAccess()
 	Steam.lobby_created.connect(_on_lobby_created)
 	Steam.lobby_joined.connect(_on_lobby_joined)
+	Steam.avatar_loaded.connect(_on_loaded_avatar)
 	
 func host_lobby():
 	Steam.createLobby(Steam.LOBBY_TYPE_PUBLIC, 16)
@@ -34,10 +36,6 @@ func _on_lobby_joined(lobby_id: int, permissions: int, locked: bool, response: i
 	print("Permissions: ", permissions)
 	print("Num members: ", Steam.getNumLobbyMembers(lobby_id))
 	
-	if (response != 0):
-		print("Failed to join lobby. Response: ", response)
-		is_joining = false
-		return
 	
 	self.lobby_id = lobby_id
 	peer = SteamMultiplayerPeer.new()
@@ -62,16 +60,44 @@ func _on_lobby_created(result: int, lobby_id: int):
 		print("Lobby created, lobby id:", lobby_id)
 
 func _add_player(id: int = 1):
-	var player = player_scene.instantiate()
+	var player: Node = player_scene.instantiate()
+	Steam.getPlayerAvatar(id)
+	player.add_to_group("Players")
 	player.name = str(id)
+	print("Added player: ", id, "to group: ", player.get_groups())
 	call_deferred("add_child", player)
 	
-func _remove_player(id: int):
+func _remove_player(id: int) -> void:
 	if !self.has_node(str(id)):
 		return
 		
 	self.get_node(str(id)).queue_free()
 	
+func _on_loaded_avatar(user_id: int, avatar_size: int, avatar_buffer: PackedByteArray) -> void:
+	await get_tree().create_timer(2.0).timeout
+
+	print("Avatar for user: %s" % user_id)
+	print("Size: %s" % avatar_size)
+
+	# Create the image and texture for loading
+	var avatar_image: Image = Image.create_from_data(avatar_size, avatar_size, false, Image.FORMAT_RGBA8, avatar_buffer)
+
+	# Optionally resize the image if it is too large
+	if avatar_size < 128:
+		avatar_image.resize(128, 128, Image.INTERPOLATE_LANCZOS)
+
+	# Apply the image to a texture
+	var avatar_texture: ImageTexture = ImageTexture.create_from_image(avatar_image)
 	
+	var playerNumber
+	
+	playerNumber =+ 1
+	
+	print(playerNumber)
+
+	var playerNode: Node = self.get_node(str(playerNumber))
+	var playerSprite: Sprite2D = playerNode.get_node("PlayerSprite")
+	
+	playerSprite.set_texture(avatar_texture)
 	
 	

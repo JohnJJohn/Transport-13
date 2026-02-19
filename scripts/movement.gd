@@ -10,6 +10,9 @@ func _enter_tree():
 	
 
 func _ready() -> void:
+	if multiplayer.is_server():
+		return
+
 	if str(multiplayer.get_unique_id()) == str(name): 
 		camera.make_current()
 		playerAudioListener.make_current()

@@ -24,7 +24,7 @@ script = ExtResource("4_c16ls")
 networkPlayer = ExtResource("2_pu3yx")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1494991429]
-position = Vector2(317, 293)
+position = Vector2(112, 402)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2019987765]
 position = Vector2(6.5, 2.5)
@@ -36,10 +36,14 @@ scale = Vector2(0.22656249, 0.27343756)
 texture = ExtResource("4_gubc5")
 
 [node name="RayCastAudio" parent="." unique_id=1257659877 instance=ExtResource("5_rt2n2")]
-position = Vector2(381, 299)
+position = Vector2(111, 431)
 
 [node name="LAN UI" parent="." unique_id=240963687 instance=ExtResource("6_rt2n2")]
 offset_left = 1.0
 offset_top = 97.0
 offset_right = 1.0
 offset_bottom = 97.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1412146695]
+position = Vector2(207, 117)
+zoom = Vector2(0.615, 0.615)

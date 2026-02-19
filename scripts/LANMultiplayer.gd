@@ -9,6 +9,7 @@ func start_server() -> void:
 	peer = ENetMultiplayerPeer.new()
 	peer.create_server(PORT)
 	multiplayer.multiplayer_peer = peer
+	get_node("/root/MainScene/MultiplayerSpawner").spawn_player(1)
 
 func start_client() -> void:
 	peer = ENetMultiplayerPeer.new()

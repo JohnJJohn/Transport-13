@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://duc1dccf7nwn2" path="res://scripts/movement.gd" id="1_v6fml"]
 [ext_resource type="Texture2D" uid="uid://dey2phf08q2mb" path="res://Resources/textures/images/tempPlayer.png" id="2_v6fml"]
+[ext_resource type="Shader" uid="uid://bkm58i48l63yw" path="res://Resources/shaders/PixelLighting.gdshader" id="3_3li8b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mdl7e"]
-size = Vector2(11, 21)
+size = Vector2(19, 21)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_v6fml"]
 properties/0/path = NodePath(".:position")
@@ -14,11 +15,35 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3li8b"]
+shader = ExtResource("3_3li8b")
+shader_parameter/overlay = false
+shader_parameter/scanlines_opacity = 0.0
+shader_parameter/scanlines_width = 0.0
+shader_parameter/grille_opacity = 0.0
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = true
+shader_parameter/roll = true
+shader_parameter/roll_speed = 0.0
+shader_parameter/roll_size = 0.0
+shader_parameter/roll_variation = 1.8230000833326199
+shader_parameter/distort_intensity = 0.042000001995
+shader_parameter/noise_opacity = 0.186000008835
+shader_parameter/noise_speed = 0.0
+shader_parameter/static_noise_intensity = 0.0
+shader_parameter/aberration = 4.7499999933364734e-08
+shader_parameter/brightness = 1.0
+shader_parameter/discolor = true
+shader_parameter/warp_amount = 0.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.2
+shader_parameter/vignette_opacity = 0.130000006175
+
 [node name="Player" type="CharacterBody2D" unique_id=1667493738 groups=["Players"]]
 script = ExtResource("1_v6fml")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=386801908]
-position = Vector2(0.5, -0.5)
+position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_mdl7e")
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=48997809]
@@ -33,3 +58,14 @@ process_callback = 0
 position_smoothing_enabled = true
 
 [node name="PlayerListener" type="AudioListener2D" parent="." unique_id=382383792]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=541725280]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1232332781]
+material = SubResource("ShaderMaterial_3li8b")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

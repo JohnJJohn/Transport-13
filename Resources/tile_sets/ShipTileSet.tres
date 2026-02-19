@@ -1,0 +1,12 @@
+[gd_resource type="TileSet" format=3 uid="uid://irw3uddyiwlx"]
+
+[ext_resource type="Texture2D" uid="uid://cq3um6fyq3qr4" path="res://Resources/textures/images/Tiles/ShipHull.png" id="1_oga31"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c1pb6"]
+texture = ExtResource("1_oga31")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_c1pb6")

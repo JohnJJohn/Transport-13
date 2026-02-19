@@ -6,6 +6,8 @@ var peer : SteamMultiplayerPeer
 var is_host : bool = false
 var is_joining : bool = false
 
+@export var Camera: Camera2D
+
 func _ready() -> void:
 	print("Steam Initalized!: ", Steam.steamInitEx(480, true))
 	Steam.steamInit(true)
@@ -35,6 +37,10 @@ func _on_lobby_joined(lobby_id: int, permissions: int, locked: bool, response: i
 	print("Permissions: ", permissions)
 	print("Num members: ", Steam.getNumLobbyMembers(lobby_id))
 	
+	if (response != 0):
+		print("Player with id: ", Steam.getSteamID(),  " FAILED TO JOIN LOBBY!, response code: ", response)
+	else:
+		print("Player with id: ", Steam.getSteamID(),  " Successfully joined lobby!")
 	
 	self.lobby_id = lobby_id
 	peer = SteamMultiplayerPeer.new()
@@ -59,8 +65,11 @@ func _on_lobby_created(result: int, lobby_id: int):
 		print("Lobby created, lobby id:", lobby_id)
 
 func _add_player(id: int = 1):
+	Camera.enabled = false
+	id = multiplayer.get_unique_id()
 	var player: Node = player_scene.instantiate()
-	Steam.getPlayerAvatar(id)
+	player.name = str(id)
+	player.set_multiplayer_authority(id)
 	player.add_to_group("Players")
 	player.name = str(id)
 	print("Added player: ", id, "to group: ", player.get_groups())

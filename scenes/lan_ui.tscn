@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dj6jofx554ldy"]
 
-[ext_resource type="Script" uid="uid://liqta8mai6vk" path="res://lan_ui.gd" id="1_141u1"]
+[ext_resource type="Script" uid="uid://liqta8mai6vk" path="res://scripts/lan_ui.gd" id="1_141u1"]
 
 [node name="LAN UI" type="Control" unique_id=240963687]
 layout_mode = 3

@@ -23,11 +23,9 @@ func _physics_process(delta: float) -> void:
 	if result:
 		var hit = result.collider
 		if hit.is_in_group("Players"):
-			print("Player is visible!")
 			bus = "Master"
 		else:
 			print("Blocked by: ", hit.name)
 			bus = "Muffled"
 	else:
-		# Nothing hit means clear line of sight
 		bus = "Master"

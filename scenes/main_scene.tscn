@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b1mdf0jrvosg7"]
+[gd_scene format=4 uid="uid://b1mdf0jrvosg7"]
 
 [ext_resource type="Script" uid="uid://bgj6b8vsqkn4q" path="res://scripts/Steamworks.gd" id="1_pw63i"]
 [ext_resource type="PackedScene" uid="uid://cbvmh3h48aige" path="res://scenes/UserUI.tscn" id="2_7ykc4"]
@@ -7,17 +7,34 @@
 [ext_resource type="Texture2D" uid="uid://dgfs2bx4h24c4" path="res://icon.svg" id="4_gubc5"]
 [ext_resource type="PackedScene" uid="uid://da07g22h4pkk7" path="res://scenes/ray_cast_audio.tscn" id="5_rt2n2"]
 [ext_resource type="PackedScene" uid="uid://dj6jofx554ldy" path="res://scenes/lan_ui.tscn" id="6_rt2n2"]
+[ext_resource type="TileSet" uid="uid://irw3uddyiwlx" path="res://Resources/tile_sets/ShipTileSet.tres" id="8_18nlu"]
+[ext_resource type="Shader" uid="uid://bkm58i48l63yw" path="res://Resources/shaders/PixelLighting.gdshader" id="9_c1pb6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c16ls"]
 size = Vector2(29, 35)
 
-[node name="MainScene" type="Node2D" unique_id=1644597597]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c1pb6"]
+shader = ExtResource("9_c1pb6")
+shader_parameter/pixel = 1.0
+
+[sub_resource type="Gradient" id="Gradient_18nlu"]
+offsets = PackedFloat32Array(0, 0.6987952)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c1pb6"]
+gradient = SubResource("Gradient_18nlu")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="MainScene" type="Node2D" unique_id=1644597597 node_paths=PackedStringArray("Camera")]
 script = ExtResource("1_pw63i")
 player_scene = ExtResource("2_pu3yx")
+Camera = NodePath("Camera2D")
 
 [node name="UserUi" parent="." unique_id=885688564 instance=ExtResource("2_7ykc4")]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1803048190]
+unique_name_in_owner = true
 _spawnable_scenes = PackedStringArray("uid://dlvj644cfq30v")
 spawn_path = NodePath("..")
 script = ExtResource("4_c16ls")
@@ -47,3 +64,17 @@ offset_bottom = 97.0
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1412146695]
 position = Vector2(207, 117)
 zoom = Vector2(0.615, 0.615)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1494710893]
+tile_map_data = PackedByteArray("AAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAADAAsAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAACAAgAAAAAAAAAAAABAAgAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAADAAUAAAAAAAAAAAACAAUAAAAAAAAAAAABAAUAAAAAAAAAAAA=")
+tile_set = ExtResource("8_18nlu")
+physics_quadrant_size = 32
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=991463818]
+material = SubResource("ShaderMaterial_c1pb6")
+color = Color(0.29586652, 0.2958665, 0.29586646, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1469102468]
+position = Vector2(159, 255)
+texture = SubResource("GradientTexture2D_c1pb6")
+texture_scale = 3.0

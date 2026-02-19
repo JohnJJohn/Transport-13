@@ -19,6 +19,18 @@ config/icon="res://icon.svg"
 
 buses/default_bus_layout="uid://dlqroj653hfg6"
 
+[autoload]
+
+LanMultiplayer="*uid://dyvqstr2ogs1i"
+
+[display]
+
+window/size/viewport_width=256
+window/size/viewport_height=144
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+
 [global_group]
 
 Players="Anynodes in this group belong to a player"
@@ -52,6 +64,7 @@ KEY_S={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

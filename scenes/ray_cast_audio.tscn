@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://da07g22h4pkk7"]
+
+[ext_resource type="AudioStream" uid="uid://cg6klowccheni" path="res://Resources/audio/Weezer - Buddy Holly (2024 Remaster).mp3" id="1_net5s"]
+[ext_resource type="Script" uid="uid://b4oacpll85ugw" path="res://scripts/AudioMuffle.gd" id="2_virrm"]
+
+[node name="RayCastAudio" type="AudioStreamPlayer2D" unique_id=1257659877]
+stream = ExtResource("1_net5s")
+autoplay = true
+max_distance = 400.0
+attenuation = 5.656845
+script = ExtResource("2_virrm")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=574683429]
+collide_with_areas = true

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dj6jofx554ldy"]
+
+[ext_resource type="Script" uid="uid://liqta8mai6vk" path="res://lan_ui.gd" id="1_141u1"]
+
+[node name="LAN UI" type="Control" unique_id=240963687]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_141u1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1064035469]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="server" type="Button" parent="VBoxContainer" unique_id=337531950]
+layout_mode = 2
+text = "Server"
+
+[node name="client" type="Button" parent="VBoxContainer" unique_id=335081695]
+layout_mode = 2
+text = "Client"
+
+[connection signal="pressed" from="VBoxContainer/server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="VBoxContainer/client" to="." method="_on_client_pressed"]
